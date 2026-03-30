@@ -23,7 +23,7 @@ export function AuthProvider({ children }) {
         .toUpperCase()
         .slice(0, 2);
 
-      const res  = await fetch(`${API}/users/signup`, {
+      const res  = await fetch(`https://stockwise-backend-1-b3lr.onrender.com/api/users/signup`, {
         method:  "POST",
         headers: { "Content-Type": "application/json" },
         body:    JSON.stringify({ name, email, password, role, initials }),
@@ -44,7 +44,7 @@ export function AuthProvider({ children }) {
   // ── LOGIN ─────────────────────────────────────────
   const login = async (email, password) => {
     try {
-      const res  = await fetch(`${API}/users/login`, {
+      const res  = await fetch(`https://https://stockwise-backend-1-b3lr.onrender.com/api/users/login`, {
         method:  "POST",
         headers: { "Content-Type": "application/json" },
         body:    JSON.stringify({ email, password }),

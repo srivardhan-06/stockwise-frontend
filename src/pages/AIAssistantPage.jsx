@@ -3,7 +3,7 @@ import { getProducts, getPurchases, getDashboardStats } from "../services/Produc
 import { useAuth } from "../context/AuthContext";
 
 async function askClaude(messages, systemPrompt) {
-  const response = await fetch("http://localhost:5000/api/ai/chat", {
+  const response = await fetch("https://stockwise-backend-1-b3lr.onrender.com/api/chat", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ messages, system: systemPrompt }),

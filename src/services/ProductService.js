@@ -1,7 +1,7 @@
 // All functions now call the real Express + MySQL backend
 // Make sure your backend is running on http://localhost:5000
 
-const API = "http://localhost:5000/api";
+const API = "https://stockwise-backend-1-b3lr.onrender.com/api";
 
 // ── Helper: calculate status label from quantity ──
 const calcStatus = (qty) =>
