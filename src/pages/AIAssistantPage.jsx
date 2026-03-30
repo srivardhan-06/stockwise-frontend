@@ -96,7 +96,7 @@ export default function AIAssistantPage() {
   const buildSystemPrompt = () => {
     if (!storeData) return "";
 
-    const { products, purchases, stats } = storeData;
+    const { products, purchases} = storeData;
     const totalRevenue = purchases.reduce((s, o) => s + parseFloat(o.total || 0), 0);
 
     // Revenue per customer
