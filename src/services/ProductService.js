@@ -1,15 +1,7 @@
-// All functions now call the real Express + MySQL backend
-// Make sure your backend is running on http://localhost:5000
-
 const API = "https://stockwise-backend-1-b3lr.onrender.com/api";
 
-// ── Helper: calculate status label from quantity ──
 const calcStatus = (qty) =>
   qty === 0 ? "Out of Stock" : qty <= 10 ? "Low Stock" : "In Stock";
-
-// ────────────────────────────────────────────────────
-// PRODUCTS
-// ────────────────────────────────────────────────────
 
 export async function getProducts() {
   const res  = await fetch(`${API}/products`);
@@ -28,9 +20,8 @@ export async function addProduct(product) {
     category: product.category || "General",
   };
   const res  = await fetch(`${API}/products`, {
-    method:  "POST",
-    headers: { "Content-Type": "application/json" },
-    body:    JSON.stringify(body),
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
   });
   const data = await res.json();
   return { data };
@@ -41,34 +32,21 @@ export async function deleteProduct(id) {
   return { data: { success: true } };
 }
 
-// ────────────────────────────────────────────────────
-// RECORD A SALE
-// ────────────────────────────────────────────────────
-
 export async function recordSale({ productId, customerName, customerPhone, qty, paymentMode, note }) {
   const res  = await fetch(`${API}/sales`, {
-    method:  "POST",
-    headers: { "Content-Type": "application/json" },
-    body:    JSON.stringify({ productId, customerName, customerPhone, qty, paymentMode, note }),
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ productId, customerName, customerPhone, qty, paymentMode, note }),
   });
   const data = await res.json();
   if (!res.ok) throw new Error(data.error || "Sale failed");
   return { data };
 }
 
-// ────────────────────────────────────────────────────
-// PURCHASES
-// ────────────────────────────────────────────────────
-
 export async function getPurchases() {
   const res  = await fetch(`${API}/purchases`);
   const data = await res.json();
   return { data };
 }
-
-// ────────────────────────────────────────────────────
-// DASHBOARD STATS
-// ────────────────────────────────────────────────────
 
 export async function getDashboardStats() {
   const res  = await fetch(`${API}/dashboard`);
